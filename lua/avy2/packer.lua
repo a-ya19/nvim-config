@@ -26,12 +26,12 @@ return require('packer').startup(function(use)
     use('mfussenegger/nvim-dap')
     use('mfussenegger/nvim-dap-python')
     use('theHamsta/nvim-dap-virtual-text')
-    use('rcarriga/nvim-dap-ui')
+    use { 'rcarriga/nvim-dap-ui', requires = { 'nvim-neotest/nvim-nio' } }
     use('ldelossa/nvim-dap-projects')
 
     use('gelguy/wilder.nvim')
 
-    use('folke/neodev.nvim')
+    -- neodev.nvim removed — Neovim 0.11 has built-in Lua type support
 
 --   use {
 --        "m4xshen/hardtime.nvim",
@@ -47,36 +47,29 @@ return require('packer').startup(function(use)
       -- or                            , branch = '0.1.x',
       requires = { {'nvim-lua/plenary.nvim'} }
   }
-  use(
+  use {
       'nvim-treesitter/nvim-treesitter',
-      {run = ':TSUpdate'}
-  )
-  use('nvim-treesitter/playground')
+      run = ':TSUpdate'
+  }
+  -- playground is replaced by built-in :InspectTree in nvim 0.11+
   use('theprimeagen/harpoon')
   use('mbbill/undotree')
   use('tpope/vim-fugitive')
 
   use('karb94/neoscroll.nvim')
 
+  -- LSP Support
   use {
-      'VonHeikemen/lsp-zero.nvim',
-      branch = 'v2.x',
-      requires = {
-          -- LSP Support
-          {'neovim/nvim-lspconfig'},             -- Required
-          {                                      -- Optional
-          'williamboman/mason.nvim',
-          run = function()
-              pcall(vim.api.nvim_command, 'MasonUpdate')
-          end,
-      },
-      {'williamboman/mason-lspconfig.nvim'}, -- Optional
+      'williamboman/mason.nvim',
+      run = function()
+          pcall(vim.api.nvim_command, 'MasonUpdate')
+      end,
+  }
+  use('williamboman/mason-lspconfig.nvim')
 
-      -- Autocompletion
-      {'hrsh7th/nvim-cmp'},     -- Required
-      {'hrsh7th/cmp-nvim-lsp'}, -- Required
-      {'L3MON4D3/LuaSnip'},     -- Required
-  }
-  }
+  -- Autocompletion
+  use('hrsh7th/nvim-cmp')
+  use('hrsh7th/cmp-nvim-lsp')
+  use('L3MON4D3/LuaSnip')
 
 end)
