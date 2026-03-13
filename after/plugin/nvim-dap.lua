@@ -9,7 +9,4 @@ dap.adapters.python = {
 require('dap-python').setup('~/.virtualenvs/debugpy/bin/python')
 require('nvim-dap-virtual-text').setup()
 require('dapui').setup()
-require("neodev").setup({
-    library = { plugins = {"nvim-dap-ui"}, types = true}
-})
 
